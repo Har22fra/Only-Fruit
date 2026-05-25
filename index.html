@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OnlyFruit</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="loading-screen active" id="loadingScreen">
+    <div class="loading-ring"></div>
+    <div class="loading-text">
+      <h1>OnlyFruit</h1>
+      <p>Ripe social fruit vibes are loading…</p>
+    </div>
+  </div>
+
+  <div id="authScreen" class="auth-screen hidden">
+    <div class="auth-panel">
+      <div class="welcome-block">
+        <div class="welcome-badge">OnlyFruit</div>
+        <h1>Fruit friends, posts, memes.</h1>
+        <p>Join a fresh community built for fruity creativity, chat and trending fruit moments.</p>
+        <div class="auth-stats">
+          <div><strong>132k</strong> fruit posts</div>
+          <div><strong>58k</strong> active seeds</div>
+          <div><strong>4.9</strong> ripe rating</div>
+        </div>
+      </div>
+      <div class="forms-block">
+        <div class="form-card active" id="loginCard">
+          <h2>Welcome Back</h2>
+          <form id="loginForm">
+            <label>Email</label>
+            <input type="email" id="loginEmail" required autocomplete="email" />
+            <label>Password</label>
+            <input type="password" id="loginPassword" required autocomplete="current-password" />
+            <button type="submit" class="btn btn-primary">Login</button>
+            <p>New here? <span id="showRegister">Create account</span></p>
+          </form>
+        </div>
+        <div class="form-card" id="registerCard">
+          <h2>Create Account</h2>
+          <form id="registerForm">
+            <label>Username</label>
+            <input type="text" id="registerUsername" required autocomplete="username" />
+            <label>Email</label>
+            <input type="email" id="registerEmail" required autocomplete="email" />
+            <label>Password</label>
+            <input type="password" id="registerPassword" required autocomplete="new-password" />
+            <button type="submit" class="btn btn-primary">Sign Up</button>
+            <p>Already have an account? <span id="showLogin">Login</span></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="app" class="app hidden">
+    <aside class="sidebar">
+      <div class="brand-panel">
+        <div class="brand-logo">🍓</div>
+        <div>
+          <h1>OnlyFruit</h1>
+          <p>Like Insta, feel Discord.</p>
+        </div>
+      </div>
+      <nav class="menu-nav">
+        <button class="menu-item active" data-view="feed">Feed</button>
+        <button class="menu-item" data-view="profile">Profile</button>
+        <button class="menu-item" data-view="chat">Chat</button>
+        <button class="menu-item" data-view="meme">AI Meme</button>
+        <button class="menu-item" data-view="trend">Trends</button>
+        <button class="menu-item" data-view="settings">Settings</button>
+      </nav>
+      <div class="sidebar-block">
+        <h2>Trending Fruits</h2>
+        <div class="tag-grid" id="trendingList"></div>
+      </div>
+      <div class="sidebar-block mini-block">
+        <h2>Fruit Fact</h2>
+        <p id="fruitFact"></p>
+      </div>
+      <div class="sidebar-block mini-block">
+        <h2>Leaderboard</h2>
+        <ol class="leaderboard" id="leaderboard"></ol>
+      </div>
+    </aside>
+
+    <main class="main-view">
+      <header class="topbar">
+        <div class="top-left">
+          <button class="menu-hamburger" id="mobileMenu">☰</button>
+          <div class="search-bar">
+            <input type="search" id="searchInput" placeholder="Search users, hashtags…" />
+            <button id="searchButton">🔍</button>
+          </div>
+        </div>
+        <div class="top-right">
+          <button id="notificationToggle" class="icon-button">🔔<span class="badge" id="notificationBadge">0</span></button>
+          <button id="logoutButton" class="btn btn-soft">Logout</button>
+        </div>
+      </header>
+
+      <section id="feedView" class="page active">
+        <div class="section-header">
+          <div>
+            <h2>Feed</h2>
+            <p>Fresh fruit posts from the community.</p>
+          </div>
+          <div class="status-chip" id="profileStatus">Verified</div>
+        </div>
+
+        <div class="post-card new-post-card">
+          <h3>Upload Fruit Post</h3>
+          <form id="postForm">
+            <label>Image URL</label>
+            <input type="url" id="postImage" placeholder="https://...jpg" required />
+            <label>Caption</label>
+            <textarea id="postCaption" rows="2" placeholder="Write a juicy caption..."></textarea>
+            <button type="submit" class="btn btn-primary">Post</button>
+          </form>
+        </div>
+
+        <div id="feedContainer" class="feed-grid"></div>
+      </section>
+
+      <section id="profileView" class="page">
+        <div class="section-header">
+          <div>
+            <h2>Profile</h2>
+            <p>Manage your fruit identity.</p>
+          </div>
+          <button class="btn btn-outline" id="editProfileButton">Edit Profile</button>
+        </div>
+        <div class="profile-summary">
+          <div class="avatar-ring">
+            <img id="profileAvatar" src="" alt="Profile" />
+            <div class="verified-badge">✔</div>
+          </div>
+          <div class="profile-copy">
+            <div class="profile-name-row">
+              <h3 id="profileName"></h3>
+              <span class="verified-pill">Verified</span>
+            </div>
+            <p id="profileBio"></p>
+            <div class="profile-stats">
+              <div><strong id="postCount">0</strong> posts</div>
+              <div><strong id="likeCount">0</strong> likes</div>
+              <div><strong id="commentCount">0</strong> comments</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-subtitle">Your Posts</div>
+        <div id="profilePosts" class="feed-grid"></div>
+      </section>
+
+      <section id="chatView" class="page">
+        <div class="section-header">
+          <div>
+            <h2>Chat</h2>
+            <p>Connect with friends in real-time style conversations.</p>
+          </div>
+        </div>
+        <div class="chat-shell">
+          <aside class="chat-list">
+            <div class="chat-list-header">Conversations</div>
+            <div id="conversationList"></div>
+          </aside>
+          <div class="chat-panel">
+            <div class="chat-header">
+              <div>
+                <h3 id="chatName">Select a friend</h3>
+                <p id="chatStatus">Fruit chat ready</p>
+              </div>
+            </div>
+            <div class="message-stream" id="messageStream"></div>
+            <form id="messageForm" class="message-form">
+              <input type="text" id="messageInput" placeholder="Send a fruity note..." autocomplete="off" />
+              <button type="submit" class="btn btn-primary">Send</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section id="memeView" class="page">
+        <div class="section-header">
+          <div>
+            <h2>AI Meme Generator</h2>
+            <p>Create funny fruit memes instantly.</p>
+          </div>
+        </div>
+        <div class="meme-builder">
+          <div class="meme-controls">
+            <label>Pick a fruit</label>
+            <select id="memeFruit"></select>
+            <label>Meme style</label>
+            <select id="memeType"></select>
+            <label>Message</label>
+            <input type="text" id="memeText" placeholder="Add your fresh text..." />
+            <button id="generateMeme" class="btn btn-primary">Generate Meme</button>
+          </div>
+          <div class="meme-preview" id="memeOutput"></div>
+        </div>
+      </section>
+
+      <section id="trendView" class="page">
+        <div class="section-header">
+          <div>
+            <h2>Trends</h2>
+            <p>Rankings, hashtags, and notifications.</p>
+          </div>
+        </div>
+        <div class="trend-grid">
+          <div class="trend-card">
+            <h3>Top Hashtags</h3>
+            <div id="hashtagList" class="tag-grid"></div>
+          </div>
+          <div class="trend-card">
+            <h3>Notifications</h3>
+            <div id="notificationList" class="notification-list"></div>
+          </div>
+          <div class="trend-card">
+            <h3>Random Fruit Facts</h3>
+            <div id="factPanel" class="fact-box"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="settingsView" class="page">
+        <div class="section-header">
+          <div>
+            <h2>Settings</h2>
+            <p>Customize your OnlyFruit experience.</p>
+          </div>
+        </div>
+        <div class="settings-card">
+          <div class="settings-row">
+            <div>
+              <h3>Theme</h3>
+              <p>Switch between warm tones and neon fruit glow.</p>
+            </div>
+            <button id="themeToggle" class="btn btn-outline">Toggle Theme</button>
+          </div>
+          <div class="settings-row">
+            <div>
+              <h3>Search</h3>
+              <p>Type names or hashtags to discover users.</p>
+            </div>
+            <button id="clearSearch" class="btn btn-outline">Clear Search</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal hidden" id="editProfileModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Edit Profile</h3>
+        <button class="close-modal" id="closeProfileModal">×</button>
+      </div>
+      <form id="editProfileForm">
+        <label>Username</label>
+        <input type="text" id="editUsername" required />
+        <label>Bio</label>
+        <textarea id="editBio" rows="3"></textarea>
+        <label>Profile Image URL</label>
+        <input type="url" id="editAvatar" />
+        <button type="submit" class="btn btn-primary">Save Profile</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
